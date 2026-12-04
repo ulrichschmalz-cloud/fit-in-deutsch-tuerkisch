@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit in… Deutsch – Türkçe konuşanlar için</title>
+<style>
+:root{--black:#151515;--red:#dd0000;--gold:#ffce00;--bg:#faf7f0;--card:#fff;--ink:#222;--muted:#6b6b6b;
+--der:#1f6fd1;--die:#d63a3a;--das:#2e9b4f;--ok:#2e9b4f;--bad:#d63a3a;--line:#e7e1d3;--tr:#c8102e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.flag{height:8px;background:linear-gradient(to right,var(--black) 0 33.3%,var(--red) 33.3% 66.6%,var(--gold) 66.6%)}
+header{background:var(--black);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header .logo{font-weight:800;font-size:22px;letter-spacing:.3px;cursor:pointer}
+header .logo span{color:var(--gold)}
+header .sub{font-size:13px;color:#ddd}
+header .stats{margin-left:auto;display:flex;gap:10px;font-size:14px}
+.pill{background:#2a2a2a;border-radius:20px;padding:5px 12px;white-space:nowrap}
+.pill b{color:var(--gold)}
+main{max-width:980px;margin:0 auto;padding:18px}
+h2{margin:6px 0 10px}
+.lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;color:#fff;background:var(--black)}
+.lvl.A2{background:var(--red)}.lvl.B1{background:#b58900}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;position:relative;transition:.15s;min-height:96px}
+.tile:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.tile .no{position:absolute;right:10px;top:8px;width:34px;height:34px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:800}
+.tile .t{font-weight:700;padding-right:40px}.tile .tt{font-size:13px;color:var(--tr);margin-top:2px}
+.tile .stars{margin-top:6px;color:#e0a800;letter-spacing:2px}
+.tile.exam{border:2px solid var(--black);background:#fffbea}
+.section-title{margin:22px 0 8px;display:flex;align-items:center;gap:10px}
+.section-title:before{content:"";width:6px;height:22px;background:var(--red);border-radius:3px}
+.back{background:none;border:0;color:var(--muted);cursor:pointer;font-size:14px;padding:0;margin-bottom:6px}
+.lhead{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px;border:1px solid var(--line)}
+.lhead .big{width:58px;height:58px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:24px;font-weight:900;flex:none;border:3px solid var(--black)}
+.lhead h1{font-size:22px;margin:0}.lhead .tr{color:var(--tr);font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tab{border:1px solid var(--line);background:#fff;border-radius:22px;padding:7px 13px;cursor:pointer;font-size:14px}
+.tab.on{background:var(--black);color:#fff;border-color:var(--black)}
+.tab.done:after{content:" ✓";color:var(--ok);font-weight:800}
+.tab.on.done:after{color:var(--gold)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.hint{font-size:13px;color:var(--muted);margin:0 0 10px}
+.hint .trx{color:var(--tr)}
+.line{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.line:last-child{border-bottom:0}
+.sp{font-weight:700;min-width:96px;font-size:14px}
+.sp.f{color:var(--die)}.sp.m{color:var(--der)}
+.de{font-size:16px}.trl{font-size:13px;color:var(--tr);margin-top:2px}
+.play{border:0;background:var(--black);color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;flex:none;font-size:14px}
+.play:hover{background:var(--red)}
+.play.small{width:28px;height:28px;font-size:12px}
+.btn{border:0;background:var(--black);color:#fff;border-radius:10px;padding:9px 15px;cursor:pointer;font-weight:600;font-size:14px}
+.btn.red{background:var(--red)}.btn.gold{background:var(--gold);color:var(--black)}.btn.ghost{background:#eee;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.speed{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--muted)}
+.speed button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 8px;cursor:pointer}
+.speed button.on{background:var(--gold);border-color:var(--gold);font-weight:700}
+.card{perspective:800px;width:100%;max-width:420px;height:200px;margin:10px auto;cursor:pointer}
+.card .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.card .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:grid;place-items:center;text-align:center;padding:16px;font-size:24px;font-weight:700;border:2px solid var(--line);background:#fff}
+.card .back2{transform:rotateY(180deg);background:#fff6f6;color:var(--tr)}
+.art-der{color:var(--der)}.art-die{color:var(--die)}.art-das{color:var(--das)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;cursor:pointer;text-align:left;font-size:15px}
+.opt.ok{border-color:var(--ok);background:#eaf7ee}.opt.bad{border-color:var(--bad);background:#fdecec}
+input.gap{border:0;border-bottom:2px solid var(--black);font-size:16px;width:140px;padding:2px 4px;background:#fffbea;text-align:center}
+input.gap.ok{border-color:var(--ok);background:#eaf7ee}input.gap.bad{border-color:var(--bad);background:#fdecec}
+input.wide,textarea{width:100%;font-size:16px;padding:8px;border:2px solid var(--line);border-radius:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:6px;border:2px dashed var(--line);border-radius:12px;margin:8px 0}
+.chip{background:var(--gold);border-radius:10px;padding:6px 11px;cursor:pointer;font-weight:600;user-select:none}
+.chip.used{opacity:.25;pointer-events:none}
+.chips.target .chip{background:var(--black);color:#fff}
+.fb{margin-top:8px;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.rec{border:2px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fcfcfc}
+.rec .target{font-size:18px;font-weight:700;margin-bottom:6px}
+.recbtn{width:52px;height:52px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:20px;cursor:pointer}
+.recbtn.on{animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(221,0,0,.6)}70%{box-shadow:0 0 0 14px rgba(221,0,0,0)}100%{box-shadow:0 0 0 0 rgba(221,0,0,0)}}
+.w-ok{color:var(--ok);font-weight:700}.w-bad{color:var(--bad);text-decoration:underline wavy}.w-miss{color:#aaa;text-decoration:line-through}
+.meter{height:10px;background:#eee;border-radius:6px;overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold),var(--ok))}
+.kultur{background:#fffbea;border-left:6px solid var(--gold);padding:12px;border-radius:10px}
+.ytlink{display:inline-block;margin-top:8px;background:var(--red);color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--black);color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;transition:.3s;z-index:9}
+.toast.show{opacity:1}
+.confetti{position:fixed;top:-10px;width:10px;height:14px;z-index:8;pointer-events:none}
+.badge{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:13px}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:600px){.sp{min-width:70px}header .stats{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<header>
+  <div class="logo" onclick="go('')">Fit in… <span>Deutsch</span></div>
+  <div class="sub">Türkçe konuşanlar için · 40 Lektionen · A1–B1</div>
+  <div class="stats"><span class="pill">⭐ <b id="xp">0</b> XP</span><span class="pill">🔥 <b id="streak">0</b> Tage</span><span class="pill">🏅 <b id="rank">Anfänger</b></span></div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<footer>Fit in… Deutsch · Ulrich Schmalz · Stimmen: neuronale Sprachsynthese (Piper; Thorsten, Kerstin, Ramona, Karlsson – CC0)</footer>
+<script src="data.js"></script>
+<script>
+"use strict";
+const C = window.COURSE;
+const $ = s => document.querySelector(s);
+const app = $("#app");
+let state = {xp:0, done:{}, days:[], last:""};
+try { state = Object.assign(state, JSON.parse(localStorage.getItem("fitde-tr") || "{}")); } catch(e) {}
+function save(){ try { localStorage.setItem("fitde-tr", JSON.stringify(state)); } catch(e) {} }
+function today(){ return new Date().toISOString().slice(0,10); }
+function streak(){
+  const d = new Set(state.days); let n = 0; const t = new Date();
+  for(;;){ const k = new Date(t - n*864e5).toISOString().slice(0,10); if(d.has(k)) n++; else break; }
+  return n;
+}
+function rank(xp){ return xp>=3000?"Sprachprofi 🇩🇪":xp>=1500?"Fortgeschritten":xp>=600?"Entdecker":xp>=150?"Lernende/r":"Anfänger"; }
+function hud(){ $("#xp").textContent = state.xp; $("#streak").textContent = streak(); $("#rank").textContent = rank(state.xp); }
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),1800); }
+function confetti(){
+  const cols=["#151515","#dd0000","#ffce00"];
+  for(let i=0;i<60;i++){ const c=document.createElement("div"); c.className="confetti";
+    c.style.left=Math.random()*100+"vw"; c.style.background=cols[i%3];
+    c.animate([{transform:"translateY(0) rotate(0)"},{transform:`translateY(${innerHeight+40}px) rotate(${720*Math.random()}deg)`}],{duration:1600+Math.random()*1400,easing:"ease-in"});
+    document.body.appendChild(c); setTimeout(()=>c.remove(),3100); }
+}
+function award(id, task, xp){
+  state.done[id] = state.done[id] || {};
+  if(!state.done[id][task]){ state.done[id][task]=1; state.xp += xp; toast(`+${xp} XP · Super! Harika! 🎉`); confetti(); }
+  if(!state.days.includes(today())) state.days.push(today());
+  save(); hud(); const t=document.querySelector(`.tab[data-k="${task}"]`); if(t) t.classList.add("done");
+}
+function stars(id){ const n = Object.keys(state.done[id]||{}).length; return n>=7?3:n>=4?2:n>=1?1:0; }
+
+/* ---------- Audio ---------- */
+let RATE = 1, curAudio = null;
+const loaded = {};
+function loadAudio(gid){
+  if(loaded[gid]) return loaded[gid];
+  return loaded[gid] = new Promise(res=>{ const s=document.createElement("script"); s.src=`audio/${gid}.js`; s.onload=()=>res(true); s.onerror=()=>res(false); document.head.appendChild(s); });
+}
+let bestVoice = null;
+function pickVoice(){
+  const vs = speechSynthesis.getVoices().filter(v=>v.lang && v.lang.toLowerCase().startsWith("de"));
+  const score = v => (/natural|online|neural/i.test(v.name)?10:0)+(/google/i.test(v.name)?6:0)+(/premium|enhanced|siri/i.test(v.name)?5:0)+(/anna|petra|helena|katja|conrad|markus/i.test(v.name)?2:0);
+  bestVoice = vs.sort((a,b)=>score(b)-score(a))[0] || null;
+}
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function stop(){ if(curAudio){ curAudio.pause(); curAudio=null; } if("speechSynthesis" in window) speechSynthesis.cancel(); }
+function say(key, text){
+  return new Promise(res=>{
+    stop();
+    const src = key && window.AUD && window.AUD[key];
+    if(src){ const a = new Audio(src); a.playbackRate = RATE; curAudio=a; a.onended=()=>res(); a.onerror=()=>res(); a.play().catch(()=>res()); return; }
+    if(!("speechSynthesis" in window)) return res();
+    const u = new SpeechSynthesisUtterance(text); u.lang="de-DE"; if(bestVoice) u.voice=bestVoice; u.rate = 0.9*RATE; u.onend=()=>res(); speechSynthesis.speak(u);
+  });
+}
+function speedBar(){
+  return `<div class="speed">Tempo: ${[0.75,1,1.25].map(r=>`<button class="${r===RATE?"on":""}" onclick="setRate(${r},this)">${r===1?"normal":r+"×"}</button>`).join("")}</div>`;
+}
+window.setRate = (r,b)=>{ RATE=r; b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); };
+
+/* ---------- Text-Vergleich ---------- */
+function norm(s){ return s.toLowerCase().replace(/ß/g,"ss").replace(/[.,!?;:"„“»«()–\-…']/g," ").replace(/\s+/g," ").trim(); }
+function cmpWords(target, said){
+  const a = norm(target).split(" "), b = norm(said).split(" ").filter(Boolean);
+  const m = a.length, n = b.length, L = Array.from({length:m+1},()=>Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--) for(let j=n-1;j>=0;j--) L[i][j] = a[i]===b[j] ? L[i+1][j+1]+1 : Math.max(L[i+1][j],L[i][j+1]);
+  const orig = target.replace(/[„“»«]/g,"").split(/\s+/); let i=0,j=0; const out=[];
+  while(i<m){ if(j<n && a[i]===b[j]){ out.push(`<span class="w-ok">${orig[i]||a[i]}</span>`); i++; j++; }
+    else if(j<n && L[i][j+1]>=L[i+1][j]){ j++; } else { out.push(`<span class="w-miss">${orig[i]||a[i]}</span>`); i++; } }
+  return {html: out.join(" "), score: m? Math.round(100*L[0][0]/m) : 0};
+}
+function sameSentence(a,b){ return norm(a)===norm(b); }
+
+/* ---------- Aufnahme + Korrektur ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recCount = 0;
+function recorder(target, key, onGood){
+  const id = "r"+(recCount++);
+  setTimeout(()=>wireRec(id, target, key, onGood), 0);
+  return `<div class="rec" id="${id}">
+    ${target?`<div class="target">${target}</div>`:""}
+    <div class="row">
+      ${key||target?`<button class="btn ghost" data-a="model">🔊 Vorbild / Örnek</button>`:""}
+      <button class="recbtn" data-a="rec" title="Aufnehmen / Kaydet">🎙️</button>
+      <button class="btn ghost" data-a="mine" disabled>▶️ Meine Aufnahme / Kaydım</button>
+      <a class="btn ghost" data-a="dl" style="display:none;text-decoration:none">⬇️ Speichern</a>
+    </div>
+    <div class="out"></div>
+  </div>`;
+}
+function wireRec(id, target, key, onGood){
+  const box = document.getElementById(id); if(!box) return;
+  const out = box.querySelector(".out"), btn = box.querySelector("[data-a=rec]"), mine = box.querySelector("[data-a=mine]"), dl = box.querySelector("[data-a=dl]");
+  const model = box.querySelector("[data-a=model]"); if(model) model.onclick = ()=>say(key, target);
+  let mr=null, chunks=[], url=null, rec=null, heard="";
+  mine.onclick = ()=>{ if(url){ stop(); const a=new Audio(url); curAudio=a; a.play(); } };
+  btn.onclick = async ()=>{
+    if(mr && mr.state==="recording"){ mr.stop(); if(rec) try{rec.stop();}catch(e){} return; }
+    try{
+      stop();
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      mr = new MediaRecorder(stream); chunks=[]; heard="";
+      mr.ondataavailable = e=>chunks.push(e.data);
+      mr.onstop = ()=>{ stream.getTracks().forEach(t=>t.stop()); btn.classList.remove("on"); btn.textContent="🎙️";
+        const blob = new Blob(chunks,{type:mr.mimeType||"audio/webm"}); if(url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob);
+        mine.disabled=false; dl.href=url; dl.download="meine-aufnahme.webm"; dl.style.display="inline-block";
+        setTimeout(()=>evaluate(), 600); };
+      mr.start(); btn.classList.add("on"); btn.textContent="⏹";
+      out.innerHTML = `<p class="hint">Sprich jetzt … dann ⏹ drücken. / Şimdi konuş … sonra ⏹ bas.</p>`;
+      if(SR){ rec = new SR(); rec.lang="de-DE"; rec.interimResults=false; rec.continuous=true; rec.maxAlternatives=1;
+        rec.onresult = e=>{ heard = Array.from(e.results).map(r=>r[0].transcript).join(" "); };
+        rec.onerror = ()=>{}; try{ rec.start(); }catch(e){} }
+    }catch(e){ out.innerHTML = `<p class="fb bad">Mikrofon nicht verfügbar. Bitte Zugriff erlauben – oder die Seite direkt im Browser öffnen (QR-Code). / Mikrofona erişim izni ver ya da sayfayı tarayıcıda doğrudan aç.</p>`; }
+  };
+  function evaluate(){
+    if(!target){ out.innerHTML = `<p class="fb ok">Aufnahme gespeichert ✔ Hör sie dir an und vergleiche. / Kaydını dinle ve karşılaştır.</p>${heard?`<p class="note">Erkannt / Algılanan: „${heard}“</p>`:""}`; if(onGood) onGood(); return; }
+    if(!SR){ out.innerHTML = `<p class="hint">Automatische Korrektur: bitte Chrome oder Edge benutzen. Vergleiche selbst: / Otomatik düzeltme için Chrome veya Edge kullan. Kendin karşılaştır:</p>
+      <div class="row"><button class="btn gold" data-s="1">😀 gut</button><button class="btn ghost" data-s="0">🔁 noch mal</button></div>`;
+      out.querySelector("[data-s='1']").onclick=()=>{ if(onGood) onGood(); out.innerHTML=`<p class="fb ok">Prima! Aferin!</p>`; };
+      out.querySelector("[data-s='0']").onclick=()=>{ out.innerHTML=""; }; return; }
+    if(!heard){ out.innerHTML = `<p class="fb bad">Ich habe nichts verstanden – bitte lauter und deutlicher. / Anlaşılmadı, daha yüksek sesle ve net konuş.</p>`; return; }
+    const r = cmpWords(target, heard);
+    const msg = r.score>=90?"Ausgezeichnet! Mükemmel! 🌟":r.score>=70?"Gut gemacht! Aferin! Achte auf die grauen Wörter.":r.score>=40?"Schon nicht schlecht – hör das Vorbild noch einmal. / Fena değil, örneği tekrar dinle.":"Noch einmal, langsam und deutlich. / Bir daha, yavaş ve net.";
+    out.innerHTML = `<div class="meter"><i style="width:${r.score}%"></i></div>
+      <p><b>${r.score}%</b> · ${msg}</p><p>${r.html}</p><p class="note">Erkannt / Algılanan: „${heard}“</p>`;
+    if(r.score>=70 && onGood) onGood();
+  }
+}
+
+/* ---------- Router ---------- */
+function go(h){ location.hash = h; }
+window.addEventListener("hashchange", route);
+function route(){
+  stop(); const h = location.hash.replace("#","");
+  const l = C.lessons.find(x=>x.id===h), e = C.exams.find(x=>x.id===h);
+  if(l) lesson(l); else if(e) exam(e); else home();
+  scrollTo(0,0);
+}
+function home(){
+  const lv = {"A1":"A1 – Einstieg / Başlangıç","A2":"A2 – Grundlagen / Temel","B1":"B1 – Selbstständig / Bağımsız"};
+  let h = `<p class="hint">Hoş geldin! Wähle eine Lektion. Die QR-Codes im Heft führen dich direkt hierher. <span class="trx">Bir ders seç. Kitaptaki QR kodları seni doğrudan buraya getirir.</span></p>`;
+  for(const L of ["A1","A2","B1"]){
+    h += `<h2 class="section-title">${lv[L]}</h2><div class="grid">`;
+    for(const l of C.lessons.filter(x=>x.lvl===L)){
+      h += `<div class="tile" onclick="go('${l.id}')"><div class="no">${l.n}</div><div class="t">${l.title}</div><div class="tt">${l.title_tr}</div><div class="stars">${"★".repeat(stars(l.id))}${"☆".repeat(3-stars(l.id))}</div></div>`;
+    }
+    h += `</div>`;
+    const ex = C.exams.filter(x=>x.lvl===L || (L==="A1" && x.id==="UK") || (L==="A2" && x.id==="ZK"));
+    const after = {A1:["UK"],A2:["ZK"],B1:["AK"]}[L];
+    h += `<div class="grid" style="margin-top:10px">` + C.exams.filter(x=>after.includes(x.id)).map(x=>`<div class="tile exam" onclick="go('${x.id}')"><div class="no">✎</div><div class="t">${x.title}</div><div class="tt">${x.tr} · ${x.after}</div><div class="stars">Hören & Sprechen</div></div>`).join("") + `</div>`;
+  }
+  app.innerHTML = h;
+}
+
+/* ---------- Lektion ---------- */
+const TASKS = [["hoeren","🎧 Hören"],["woerter","🃏 Wörter"],["luecken","✏️ Lücken"],["satzbau","🧩 Satzbau"],["uebersetzen","🔁 Übersetzen"],["sprechen","🎙️ Sprechen"],["kultur","🌍 Kultur"]];
+let L = null, curTask = "hoeren";
+function artClass(w){ const m = w.match(/^(der|die|das)\s/); return m?"art-"+m[1]:""; }
+function lesson(l){
+  L = l; loadAudio(l.id);
+  app.innerHTML = `<button class="back" onclick="go('')">← Alle Lektionen / Tüm dersler</button>
+  <div class="lhead"><div class="big">${l.n}</div><div><span class="lvl ${l.lvl}">${l.lvl}</span><h1>${l.title}</h1><div class="tr">${l.title_tr}</div></div></div>
+  <div class="tabs">${TASKS.map(([k,t])=>`<button class="tab ${state.done[l.id]&&state.done[l.id][k]?"done":""}" data-k="${k}" onclick="task('${k}')">${t}</button>`).join("")}</div>
+  <div class="panel" id="panel"></div>`;
+  task("hoeren");
+}
+window.task = k => { curTask=k; document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.k===k)); stop(); ({hoeren,woerter,luecken,satzbau,uebersetzen,sprechen,kultur})[k](); };
+const P = ()=>$("#panel");
+
+function hoeren(){
+  const l=L;
+  P().innerHTML = `<p class="hint">Hör den Dialog. Klick auf ▶ bei jeder Zeile oder spiele alles ab. <span class="trx">Diyaloğu dinle. Her satırda ▶'ye tıkla ya da hepsini çal.</span></p>
+  <div class="row" style="margin-bottom:8px"><button class="btn red" id="all">▶ Alles abspielen</button><button class="btn ghost" id="trt">Türkçe göster / gizle</button>${speedBar()}</div>
+  <div id="dlg">${l.dialog.map((d,i)=>`<div class="line"><button class="play" data-i="${i}">▶</button><div><span class="sp ${d.g}">${d.sp}</span></div><div><div class="de">${d.de}</div><div class="trl" style="display:none">${d.tr}</div></div></div>`).join("")}</div>
+  <h3 style="margin-top:16px">Verstanden? / Anladın mı?</h3><div id="q"></div>`;
+  P().querySelectorAll(".play").forEach(b=>b.onclick=()=>say(l.audio.dialog[b.dataset.i], l.dialog[b.dataset.i].de));
+  $("#trt").onclick = ()=>P().querySelectorAll(".trl").forEach(x=>x.style.display = x.style.display==="none"?"block":"none");
+  $("#all").onclick = async ()=>{ for(let i=0;i<l.dialog.length;i++){ if(curTask!=="hoeren") break; const ln=P().querySelectorAll(".line")[i]; ln.style.background="#fffbea"; await say(l.audio.dialog[i], l.dialog[i].de); ln.style.background=""; } };
+  // Verständnisfrage: Welche Übersetzung passt?
+  const i = Math.floor(Math.random()*l.dialog.length), d = l.dialog[i];
+  const wrong = l.dialog.filter((_,j)=>j!==i).sort(()=>Math.random()-.5).slice(0,2).map(x=>x.tr);
+  const opts = [d.tr, ...wrong].sort(()=>Math.random()-.5);
+  $("#q").innerHTML = `<div class="row"><button class="play" id="qp">▶</button><span>Was bedeutet dieser Satz? / Bu cümle ne demek?</span></div><div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join("")}</div><div class="fb" id="qfb"></div>`;
+  $("#qp").onclick = ()=>say(l.audio.dialog[i], d.de);
+  $("#q").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ const ok=b.textContent===d.tr; b.classList.add(ok?"ok":"bad"); if(ok){ $("#qfb").innerHTML=`<span class="fb ok">Richtig! Doğru! – „${d.de}“</span>`; award(l.id,"hoeren",20);} else $("#qfb").innerHTML=`<span class="fb bad">Leider falsch. Hör noch einmal! / Tekrar dinle!</span>`; });
+}
+
+function woerter(){
+  const l=L; let i=0, mode="cards";
+  const render = ()=>{
+    if(mode==="cards"){
+      const v=l.vocab[i];
+      P().innerHTML = `<p class="hint">Karteikarten: Klick auf die Karte zum Umdrehen. <span class="trx">Kartı çevirmek için tıkla.</span> Artikel-Farben: <b class="art-der">der</b> · <b class="art-die">die</b> · <b class="art-das">das</b></p>
+      <div class="card" id="card"><div class="in"><div class="face ${artClass(v[0])}">${v[0]}</div><div class="face back2">${v[1]}</div></div></div>
+      <div class="row" style="justify-content:center"><button class="btn ghost" id="prev">←</button><button class="play" id="pv">▶</button><span>${i+1} / ${l.vocab.length}</span><button class="btn ghost" id="next">→</button></div>
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn gold" id="quiz">Wörter-Quiz starten / Kelime testi →</button></div>`;
+      $("#card").onclick = ()=>$("#card").classList.toggle("flip");
+      $("#pv").onclick = ()=>say(l.audio.vocab[i], v[0]);
+      $("#prev").onclick = ()=>{ i=(i-1+l.vocab.length)%l.vocab.length; render(); };
+      $("#next").onclick = ()=>{ i=(i+1)%l.vocab.length; render(); };
+      $("#quiz").onclick = ()=>{ mode="quiz"; quiz(); };
+      say(l.audio.vocab[i], v[0]);
+    }
+  };
+  const quiz = ()=>{
+    const order = l.vocab.map((_,k)=>k).sort(()=>Math.random()-.5).slice(0,8); let q=0, right=0;
+    const ask = ()=>{
+      if(q>=order.length){ P().innerHTML = `<h3>${right} / ${order.length} richtig!</h3><p>${right>=6?"Klasse! Harika! 🎉":"Übe die Karten noch einmal. / Kartları tekrar çalış."}</p><button class="btn" id="again">Noch einmal / Tekrar</button>`; $("#again").onclick=()=>{mode="cards";i=0;render();}; if(right>=6) award(l.id,"woerter",25); return; }
+      const k = order[q], v = l.vocab[k];
+      const wrong = l.vocab.filter((_,j)=>j!==k).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[1]);
+      const opts = [v[1],...wrong].sort(()=>Math.random()-.5);
+      P().innerHTML = `<p class="hint">Hör zu und wähle die Bedeutung. <span class="trx">Dinle ve anlamını seç.</span> (${q+1}/${order.length})</p>
+      <div class="row"><button class="play" id="pv">▶</button><b style="font-size:22px" class="${artClass(v[0])}">${v[0]}</b></div><div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join("")}</div>`;
+      $("#pv").onclick=()=>say(l.audio.vocab[k], v[0]); say(l.audio.vocab[k], v[0]);
+      P().querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ const ok=b.textContent===v[1]; b.classList.add(ok?"ok":"bad"); if(ok) right++; else P().querySelectorAll(".opt").forEach(x=>{ if(x.textContent===v[1]) x.classList.add("ok"); }); setTimeout(()=>{q++;ask();}, ok?600:1300); });
+    };
+    ask();
+  };
+  render();
+}
+
+function luecken(){
+  const l=L;
+  P().innerHTML = `<p class="hint">Ergänze die Lücken und prüfe. <span class="trx">Boşlukları doldur ve kontrol et.</span></p>
+  ${l.gap.map((g,i)=>{ const [a,b]=g[0].split("___"); return `<div class="line"><button class="play small" data-i="${i}">▶</button><div class="de">${i+1}. ${a}<input class="gap" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false">${b||""}</div></div>`; }).join("")}
+  <div class="row" style="margin-top:10px"><button class="btn red" id="chk">Prüfen / Kontrol et</button><button class="btn ghost" id="sol">Lösung / Çözüm</button></div><div class="fb" id="fb"></div>`;
+  P().querySelectorAll(".play").forEach(b=>b.onclick=()=>say(l.audio.gap[b.dataset.i], ""));
+  $("#chk").onclick = ()=>{ let ok=0; P().querySelectorAll("input.gap").forEach(inp=>{ const ans=l.gap[inp.dataset.i][1].split("/").map(s=>s.trim().toLowerCase()); const good = ans.includes(inp.value.trim().toLowerCase()); inp.classList.toggle("ok",good); inp.classList.toggle("bad",!good); if(good) ok++; });
+    $("#fb").className="fb "+(ok===l.gap.length?"ok":"bad"); $("#fb").textContent = `${ok} / ${l.gap.length} richtig ${ok===l.gap.length?"– Perfekt! Mükemmel!":"– versuch es noch einmal / tekrar dene"}`; if(ok===l.gap.length) award(l.id,"luecken",25); };
+  $("#sol").onclick = ()=>P().querySelectorAll("input.gap").forEach(inp=>{ inp.value=l.gap[inp.dataset.i][1]; });
+}
+
+function satzbau(){
+  const l=L; let s=0;
+  const render = ()=>{
+    const target = l.order[s], words = target.replace(/[.?!]$/,"").split(" ");
+    const shuffled = words.map((w,i)=>({w,i})).sort(()=>Math.random()-.5);
+    const picked = [];
+    P().innerHTML = `<p class="hint">Bilde den Satz: Tippe die Wörter in der richtigen Reihenfolge an. <span class="trx">Kelimelere doğru sırayla dokunarak cümleyi kur. Unutma: Fiil 2. sırada!</span> (${s+1}/${l.order.length})</p>
+    <div class="chips target" id="tgt"></div><div class="chips" id="pool">${shuffled.map((o,k)=>`<span class="chip" data-k="${k}">${o.w}</span>`).join("")}</div>
+    <div class="row"><button class="btn ghost" id="reset">↺</button><button class="btn red" id="chk">Prüfen / Kontrol et</button><button class="play" id="pl" title="Anhören">▶</button></div><div class="fb" id="fb"></div>`;
+    P().querySelectorAll("#pool .chip").forEach(c=>c.onclick=()=>{ picked.push(shuffled[c.dataset.k].w); c.classList.add("used"); $("#tgt").innerHTML = picked.map(w=>`<span class="chip">${w}</span>`).join(""); });
+    $("#reset").onclick = render;
+    $("#pl").onclick = ()=>say(l.audio.order[s], target);
+    $("#chk").onclick = ()=>{ const ok = sameSentence(picked.join(" "), target);
+      $("#fb").className="fb "+(ok?"ok":"bad"); $("#fb").textContent = ok?`Richtig! Doğru! „${target}“`:"Noch nicht – achte auf die Verbposition! / Fiilin yerine dikkat et!";
+      if(ok){ say(l.audio.order[s], target); setTimeout(()=>{ s++; if(s<l.order.length) render(); else { P().innerHTML=`<h3>Alle Sätze geschafft! Bütün cümleler tamam! 🎉</h3><button class="btn" onclick="task('satzbau')">Noch einmal</button>`; award(l.id,"satzbau",25);} }, 1600); } };
+  };
+  render();
+}
+
+function uebersetzen(){
+  const l=L; let s=0;
+  const render = ()=>{
+    const [tr,de] = l.trans[s];
+    P().innerHTML = `<p class="hint">Übersetze ins Deutsche – schreiben oder sprechen. <span class="trx">Almancaya çevir – yaz ya da söyle.</span> (${s+1}/${l.trans.length})</p>
+    <p style="font-size:19px;color:var(--tr);font-weight:700">🇹🇷 ${tr}</p>
+    <input class="wide" id="ans" placeholder="Auf Deutsch … / Almanca …" autocomplete="off" spellcheck="false">
+    <div class="row" style="margin-top:8px"><button class="btn red" id="chk">Prüfen / Kontrol et</button><button class="btn ghost" id="show">Lösung zeigen</button></div><div class="fb" id="fb"></div>
+    <details style="margin-top:10px"><summary>🎙️ Lieber sprechen? / Söylemeyi mi tercih edersin?</summary>${recorder("", null, null)}<p class="note">Sprich deine Übersetzung, dann vergleiche mit der Lösung.</p></details>`;
+    const next = ()=>setTimeout(()=>{ s++; if(s<l.trans.length) render(); else { P().innerHTML=`<h3>Sehr gut übersetzt! Çok iyi çevirdin! 🎉</h3><button class="btn" onclick="task('uebersetzen')">Noch einmal</button>`; award(l.id,"uebersetzen",25);} }, 2200);
+    $("#chk").onclick = ()=>{ const v=$("#ans").value; const r = cmpWords(de, v); const ok = sameSentence(v,de) || r.score>=85;
+      $("#fb").className="fb "+(ok?"ok":"bad"); $("#fb").innerHTML = ok?`Richtig! „${de}“`:`Fast … / Neredeyse … ${r.html}`; say(l.audio.trans[s], de); if(ok) next(); };
+    $("#show").onclick = ()=>{ $("#fb").className="fb"; $("#fb").innerHTML = `Lösung: „${de}“ <button class="btn ghost" id="nx">Weiter →</button>`; say(l.audio.trans[s], de); $("#nx").onclick=()=>{ s++; if(s<l.trans.length) render(); else task("uebersetzen"); }; };
+  };
+  render();
+}
+
+function sprechen(){
+  const l=L; let good = new Set();
+  const items = [...l.pron.words.map((w,i)=>({t:w,k:l.audio.pron[i]})), ...l.dialog.slice(0,4).map((d,i)=>({t:d.de,k:l.audio.dialog[i]}))];
+  P().innerHTML = `<div class="kultur" style="background:#f3f7ff;border-color:var(--der)"><b>🗣️ ${l.pron.title}</b><br>${l.pron.tip}</div>
+  <p class="hint" style="margin-top:10px">1. Hör das Vorbild 🔊 · 2. Nimm dich auf 🎙️ · 3. Die App vergleicht deine Aussprache und markiert Wörter. <span class="trx">1. Örneği dinle · 2. Kendini kaydet · 3. Uygulama telaffuzunu karşılaştırır ve kelimeleri işaretler.</span></p>
+  ${speedBar()}
+  ${items.map((it,i)=>recorder(it.t, it.k, ()=>{ good.add(i); if(good.size>=5) award(l.id,"sprechen",30); })).join("")}
+  <p class="note">Automatische Korrektur funktioniert in Chrome, Edge und Safari (Spracherkennung des Browsers). Deine Aufnahme bleibt auf deinem Gerät; mit ⬇️ kannst du sie speichern und z. B. deiner Lehrkraft schicken.</p>`;
+}
+
+function kultur(){
+  const l=L, k=l.kultur, q=l.quiz;
+  P().innerHTML = `<div class="kultur"><h3 style="margin-top:0">🌍 ${k.title}</h3><p>${k.de}</p>
+  <details><summary>🇹🇷 Türkçesi</summary><p style="color:var(--tr)">${k.tr}</p></details>
+  <a class="ytlink" href="${k.vurl}" target="_blank" rel="noopener">▶ Video: ${k.vtitle}</a></div>
+  <h3>Quiz</h3><p><b>${q.q}</b></p><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div><div class="fb" id="fb"></div>
+  <h3>Aufgabe / Görev</h3><p>${k.task}</p><textarea rows="4" placeholder="Deine Antwort … / Cevabın …" id="kt"></textarea>
+  <div class="row" style="margin-top:6px"><button class="btn ghost" id="ks">Lösungsvorschlag / Örnek çözüm</button></div><div id="kso"></div>`;
+  try{ $("#kt").value = localStorage.getItem("fitde-kt-"+l.id)||""; }catch(e){}
+  $("#kt").oninput = ()=>{ try{ localStorage.setItem("fitde-kt-"+l.id, $("#kt").value); }catch(e){} };
+  P().querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ const ok=+b.dataset.i===q.a; b.classList.add(ok?"ok":"bad"); if(ok){ $("#fb").innerHTML=`<span class="fb ok">Richtig! Doğru!</span>`; award(l.id,"kultur",20);} else $("#fb").innerHTML=`<span class="fb bad">Leider nicht. Lies noch einmal! / Tekrar oku!</span>`; });
+  $("#ks").onclick = ()=>$("#kso").innerHTML = `<p class="note" style="font-size:14px">${k.sol}</p>`;
+}
+
+/* ---------- Klausur ---------- */
+function exam(e){
+  loadAudio(e.id);
+  let plays = 0;
+  const hear = e.hear, spk = e.speak;
+  app.innerHTML = `<button class="back" onclick="go('')">← Alle Lektionen / Tüm dersler</button>
+  <div class="lhead"><div class="big">✎</div><div><span class="lvl ${e.lvl.slice(0,2)}">${e.lvl}</span><h1>${e.title} – ${e.tr}</h1><div class="tr">${e.after} · ${e.time}</div></div></div>
+  <div class="panel" style="margin-top:14px"><h3 style="margin-top:0">🎧 ${hear.t}</h3><p class="hint">${hear.instr}</p>
+  <div class="row"><button class="btn red" id="ph">▶ Hörtext abspielen</button><span id="pc">0 / 2</span></div>
+  <div id="hitems" style="margin-top:10px">${hear.items.map((it,i)=>Array.isArray(it[1])?
+    `<div class="line"><div><b>${i+1}. ${it[0]}</b><div class="opts">${it[1].map((o,j)=>`<button class="opt" data-q="${i}" data-j="${j}">${o}</button>`).join("")}</div></div></div>`:
+    `<div class="line"><div><b>${i+1}. ${it[0]}</b><div class="row" style="margin-top:6px"><button class="opt" data-q="${i}" data-j="r">richtig</button><button class="opt" data-q="${i}" data-j="f">falsch</button></div></div></div>`).join("")}</div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="hc">Auswerten / Değerlendir</button></div><div class="fb" id="hfb"></div></div>
+  <div class="panel" style="margin-top:14px"><h3 style="margin-top:0">🎙️ ${spk.t}</h3><p class="hint">${spk.instr}</p>
+  ${spk.prompts.map((p,i)=>`<p><b>${i+1}.</b> ${p}</p>${recorder("", null, null)}`).join("")}
+  <p class="note">Bewertungskriterien: ${spk.crit}. Speichere deine Aufnahmen (⬇️) und lass sie, wenn möglich, von einer Lehrkraft oder Tandempartnerin bewerten.</p></div>`;
+  const ans = {};
+  $("#ph").onclick = async ()=>{ plays++; if(plays>2) toast("Prüfung: nur 2× – jetzt zum Üben"); $("#pc").textContent = `${plays} / 2`;
+    for(let i=0;i<hear.audio.length;i++){ await say(e.audio.hear[i], hear.audio[i].de); await new Promise(r=>setTimeout(r,250)); } };
+  app.querySelectorAll("#hitems .opt").forEach(b=>b.onclick=()=>{ app.querySelectorAll(`#hitems .opt[data-q="${b.dataset.q}"]`).forEach(x=>x.style.outline=""); b.style.outline="3px solid var(--gold)"; ans[b.dataset.q]=b.dataset.j; });
+  $("#hc").onclick = ()=>{ let ok=0; hear.items.forEach((it,i)=>{ const corr = Array.isArray(it[1])? String(it[2]) : it[1]; if(ans[i]===corr) ok++;
+      app.querySelectorAll(`#hitems .opt[data-q="${i}"]`).forEach(x=>{ x.classList.remove("ok","bad"); if(x.dataset.j===corr) x.classList.add("ok"); else if(x.dataset.j===ans[i]) x.classList.add("bad"); }); });
+    $("#hfb").className="fb ok"; $("#hfb").textContent = `${ok} / ${hear.items.length} richtig. Trage das Ergebnis in deinen Klausurbogen ein. / Sonucu sınav kâğıdına yaz.`; if(ok>=hear.items.length*0.6) award(e.id,"hear",40); };
+}
+
+hud(); route();
+</script>
+</body>
+</html>
